@@ -11,12 +11,10 @@ public class JumpRaycastScript : MonoBehaviour
 
         if (raycastInfo.Length > 0)
         { //check if the raycast hit anything (since it comes from the player it will always be at least one)
-            Debug.Log("Hitting something!");
             return true; //returns true if the ray hits something
         }
         else
         {
-            Debug.Log("Not hitting anything!");
             return false; //returns false if the ray doesnt hit something
         }
     }

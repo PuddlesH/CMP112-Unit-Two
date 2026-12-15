@@ -8,12 +8,16 @@ public class PlayerController : MonoBehaviour
 {
     Rigidbody rb;
     public JumpRaycastScript groundRaycast;
+    public BoxSpawnRaycast boxRaycast;
+    private RaycastHit boxRaycastInfo;
     private float coyoteTime = 0.15f;
     public Transform cameraAngle;
     public PlayerInputActions PlayerControls;
     private InputAction move;
     private InputAction jump;
     private InputAction fire;
+    private InputAction aim;
+    private bool isAiming;
     Vector2 moveDirection = Vector2.zero;
     public float moveSpeed = 5;
     public float jumpHeight = 5;
@@ -38,6 +42,9 @@ public class PlayerController : MonoBehaviour
         fire = PlayerControls.Player.Fire;
         fire.Enable();
         fire.performed += Fire;
+
+        aim = PlayerControls.Player.Aim;
+        aim.Enable();
     }
 
 
@@ -46,6 +53,7 @@ public class PlayerController : MonoBehaviour
         move.Disable();
         jump.Disable();
         fire.Disable();
+        aim.Disable();
     }
 
 
@@ -78,26 +86,50 @@ public class PlayerController : MonoBehaviour
 
     void Jump(InputAction.CallbackContext context) {
         if (CalculateCanJump() == true) {
-            Debug.Log("We jumped");
             rb.AddForce(new Vector3(0, jumpHeight, 0), ForceMode.Impulse);
         }
-        else {
-            Debug.Log("Cannot jump");
+    }
+
+
+    private void Aim()
+    {
+        Debug.Log("AIMING");
+        boxRaycastInfo = boxRaycast.Raycast(cameraAngle);
+        if (boxRaycastInfo.collider != null)
+        {
+            
+        }
+        else
+        {
+            
         }
     }
 
 
     private void Fire(InputAction.CallbackContext context)
     {
-        Debug.Log("We fired");
+        boxRaycastInfo = boxRaycast.Raycast(cameraAngle);
+        if (boxRaycastInfo.collider != null)
+        {
+            Debug.Log("Object hit: " + boxRaycastInfo.collider);
+            Debug.Log("Object Distance: " + boxRaycastInfo.distance);
+        }
+        else
+        {
+           Debug.Log("No object hit");
+        }
     }
     
 
     void Update()
     {
+        isAiming = aim.ReadValue<float>() > 0;
+        if(isAiming == true)
+        {
+            Aim();
+        }
         CalculateCanJump();
         moveDirection = move.ReadValue<Vector2>();
-        Debug.Log("Coyote Time: " + coyoteTime);
     }
 
     private void FixedUpdate()
