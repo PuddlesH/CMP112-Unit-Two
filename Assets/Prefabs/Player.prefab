@@ -187,7 +187,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d040830a0b22164eb880ee84872dbec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  box: {fileID: 6678843490849496998, guid: e0254830c9b2fc74f803bd5fc396d20f, type: 3}
   groundRaycast: {fileID: -1818762415908545525}
+  boxRaycast: {fileID: 0}
   cameraAngle: {fileID: 0}
   moveSpeed: 5
   jumpHeight: 7

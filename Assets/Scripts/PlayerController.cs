@@ -7,9 +7,11 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     Rigidbody rb;
+    public GameObject box;
     public JumpRaycastScript groundRaycast;
     public BoxSpawnRaycast boxRaycast;
     private RaycastHit boxRaycastInfo;
+    private int boxesHeld = 3;
     private float coyoteTime = 0.15f;
     public Transform cameraAngle;
     public PlayerInputActions PlayerControls;
@@ -18,6 +20,7 @@ public class PlayerController : MonoBehaviour
     private InputAction fire;
     private InputAction aim;
     private bool isAiming;
+    private bool canFire;
     Vector2 moveDirection = Vector2.zero;
     public float moveSpeed = 5;
     public float jumpHeight = 5;
@@ -93,30 +96,33 @@ public class PlayerController : MonoBehaviour
 
     private void Aim()
     {
-        Debug.Log("AIMING");
         boxRaycastInfo = boxRaycast.Raycast(cameraAngle);
         if (boxRaycastInfo.collider != null)
         {
-            
+            Debug.Log("HIT");
+            canFire = true;
         }
         else
         {
-            
+            Debug.Log("MISS");
+            canFire = false;
         }
     }
 
 
     private void Fire(InputAction.CallbackContext context)
     {
-        boxRaycastInfo = boxRaycast.Raycast(cameraAngle);
-        if (boxRaycastInfo.collider != null)
+        if (canFire == true) 
         {
-            Debug.Log("Object hit: " + boxRaycastInfo.collider);
-            Debug.Log("Object Distance: " + boxRaycastInfo.distance);
-        }
-        else
-        {
-           Debug.Log("No object hit");
+            if (boxRaycastInfo.collider.CompareTag("Box"))
+            {
+                Destroy(boxRaycastInfo.transform.gameObject);
+                boxesHeld++;
+            }
+            else if (boxesHeld >0) {
+                Instantiate(box, boxRaycastInfo.point, transform.rotation);
+                boxesHeld--;
+            }
         }
     }
     
@@ -124,6 +130,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         isAiming = aim.ReadValue<float>() > 0;
+        canFire = false;
         if(isAiming == true)
         {
             Aim();
