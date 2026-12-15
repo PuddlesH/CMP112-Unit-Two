@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     Rigidbody rb;
+    public JumpRaycastScript groundRaycast;
+    private float coyoteTime = 0.15f;
     public Transform cameraAngle;
     public PlayerInputActions PlayerControls;
     private InputAction move;
@@ -23,6 +25,7 @@ public class PlayerController : MonoBehaviour
         PlayerControls = new PlayerInputActions();
     }
 
+
     private void OnEnable()
     {
         move = PlayerControls.Player.Move;
@@ -37,23 +40,52 @@ public class PlayerController : MonoBehaviour
         fire.performed += Fire;
     }
 
+
     private void OnDisable()
     {
         move.Disable();
         jump.Disable();
         fire.Disable();
     }
+
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    void Jump(InputAction.CallbackContext context)
+
+    bool CalculateCanJump()
     {
-        Debug.Log("We jumped");
-        rb.AddForce(new Vector3(0, jumpHeight, 0), ForceMode.Impulse);
+        if (groundRaycast.RaycastAll() == true)
+        {
+            coyoteTime = 0.15f;
+            return true;
+        }
+        else
+        {
+            coyoteTime -= Time.deltaTime;
+        }
+
+        if (coyoteTime > 0)
+        {
+            return true;
+        }
+        return false;
     }
+
+
+    void Jump(InputAction.CallbackContext context) {
+        if (CalculateCanJump() == true) {
+            Debug.Log("We jumped");
+            rb.AddForce(new Vector3(0, jumpHeight, 0), ForceMode.Impulse);
+        }
+        else {
+            Debug.Log("Cannot jump");
+        }
+    }
+
 
     private void Fire(InputAction.CallbackContext context)
     {
@@ -63,7 +95,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        CalculateCanJump();
         moveDirection = move.ReadValue<Vector2>();
+        Debug.Log("Coyote Time: " + coyoteTime);
     }
 
     private void FixedUpdate()

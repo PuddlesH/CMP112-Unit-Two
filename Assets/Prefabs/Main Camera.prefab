@@ -152,5 +152,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   playerPosition: {fileID: 0}
   lookDirection: {x: 0, y: 0}
-  cameraXSens: 50
-  cameraYSens: 50
+  cameraXSens: 80
+  cameraYSens: 100

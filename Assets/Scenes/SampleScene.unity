@@ -605,12 +605,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2037296712176542034, guid: 0a0b1a0405fb77b42821194a1e9aa54e, type: 3}
       propertyPath: jumpHeight
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -2037296712176542034, guid: 0a0b1a0405fb77b42821194a1e9aa54e, type: 3}
       propertyPath: cameraAngle
       value: 
       objectReference: {fileID: 2197498900468381817}
+    - target: {fileID: -1818762415908545525, guid: 0a0b1a0405fb77b42821194a1e9aa54e, type: 3}
+      propertyPath: rayDistance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -1452735651281980103, guid: 0a0b1a0405fb77b42821194a1e9aa54e, type: 3}
       propertyPath: m_Constraints
       value: 80
