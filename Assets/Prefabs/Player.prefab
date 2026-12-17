@@ -143,7 +143,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 1
 --- !u!114 &-4619343919741674559
 MonoBehaviour:
@@ -189,6 +189,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   box: {fileID: 6678843490849496998, guid: e0254830c9b2fc74f803bd5fc396d20f, type: 3}
   ghostBox: {fileID: 7853687636776184656, guid: c93a0ac3187881141bac89ae2891cb32, type: 3}
+  ghostBoxPlacableMaterial: {fileID: 2100000, guid: a0533401a71c54946bfaccb5360a1380, type: 2}
+  ghostBoxUnplacableMaterial: {fileID: 2100000, guid: 6162211ba18bb624baa7c4b75f0b2504, type: 2}
+  boxSpawnSFX: {fileID: 8300000, guid: c28b8baf45bbf634f860ccbeefb523da, type: 3}
+  boxDestroySFX: {fileID: 8300000, guid: 05bf3b0db4ec8a34e86f912133c9dcec, type: 3}
   groundRaycast: {fileID: -1818762415908545525}
   boxRaycast: {fileID: 0}
   cameraAngle: {fileID: 0}

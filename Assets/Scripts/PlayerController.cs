@@ -1,15 +1,22 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
+
 public class PlayerController : MonoBehaviour
 {
     Rigidbody rb;
+    public BoxUIScript BoxUIScript;
     public GameObject box;
     public GameObject ghostBox;
     private GameObject ghostBoxInstance;
+    public Material ghostBoxPlacableMaterial;
+    public Material ghostBoxUnplacableMaterial;
+    public AudioClip boxSpawnSFX;
+    public AudioClip boxDestroySFX;
     public JumpRaycastScript groundRaycast;
     public BoxSpawnRaycast boxRaycast;
     private RaycastHit boxRaycastInfo;
@@ -21,9 +28,8 @@ public class PlayerController : MonoBehaviour
     private InputAction jump;
     private InputAction fire;
     private InputAction aim;
-    private bool isAiming;
-    private bool ghostBoxExists;
     private bool canFire;
+    private bool isAiming;
     Vector2 moveDirection = Vector2.zero;
     public float moveSpeed = 5;
     public float jumpHeight = 5;
@@ -109,11 +115,21 @@ public class PlayerController : MonoBehaviour
         {
             if(boxRaycastInfo.collider.CompareTag("Box"))
             {
+                ghostBoxInstance.GetComponent<MeshRenderer>().material = ghostBoxPlacableMaterial;
                 ghostBoxInstance.transform.position = boxRaycastInfo.collider.transform.position;
+                ghostBoxInstance.transform.rotation = boxRaycastInfo.collider.transform.rotation;
             }
             else
             {
                 ghostBoxInstance.transform.position = boxRaycastInfo.point + boxRaycastInfo.normal;
+                if (boxesHeld == 0)
+                {
+                    ghostBoxInstance.GetComponent<MeshRenderer>().material = ghostBoxUnplacableMaterial;
+                }
+                else
+                {
+                    ghostBoxInstance.GetComponent<MeshRenderer>().material = ghostBoxPlacableMaterial;
+                }
             }
             Debug.Log("HIT");
             canFire = true;
@@ -133,10 +149,12 @@ public class PlayerController : MonoBehaviour
         {
             if (boxRaycastInfo.collider.CompareTag("Box"))
             {
+                AudioSource.PlayClipAtPoint(boxDestroySFX, transform.position);
                 Destroy(boxRaycastInfo.transform.gameObject);
                 boxesHeld++;
             }
             else if (boxesHeld >0) {
+                AudioSource.PlayClipAtPoint(boxSpawnSFX, transform.position);
                 Instantiate(box, boxRaycastInfo.point + boxRaycastInfo.normal, transform.rotation);
                 boxesHeld--;
             }
@@ -146,6 +164,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        BoxUIScript.updateBoxCount(boxesHeld);
         isAiming = aim.ReadValue<float>() > 0;
         canFire = false;
         if(isAiming == true)
