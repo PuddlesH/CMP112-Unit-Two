@@ -188,6 +188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   box: {fileID: 6678843490849496998, guid: e0254830c9b2fc74f803bd5fc396d20f, type: 3}
+  ghostBox: {fileID: 7853687636776184656, guid: c93a0ac3187881141bac89ae2891cb32, type: 3}
   groundRaycast: {fileID: -1818762415908545525}
   boxRaycast: {fileID: 0}
   cameraAngle: {fileID: 0}

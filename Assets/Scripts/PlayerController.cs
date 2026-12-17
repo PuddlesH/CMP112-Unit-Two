@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
 {
     Rigidbody rb;
     public GameObject box;
+    public GameObject ghostBox;
+    private GameObject ghostBoxInstance;
     public JumpRaycastScript groundRaycast;
     public BoxSpawnRaycast boxRaycast;
     private RaycastHit boxRaycastInfo;
@@ -20,6 +22,7 @@ public class PlayerController : MonoBehaviour
     private InputAction fire;
     private InputAction aim;
     private bool isAiming;
+    private bool ghostBoxExists;
     private bool canFire;
     Vector2 moveDirection = Vector2.zero;
     public float moveSpeed = 5;
@@ -96,14 +99,28 @@ public class PlayerController : MonoBehaviour
 
     private void Aim()
     {
+        if (ghostBoxInstance != null) {
+            Destroy(ghostBoxInstance);
+        }
+        ghostBoxInstance = Instantiate(ghostBox, boxRaycastInfo.point + boxRaycastInfo.normal, transform.rotation);
+ 
         boxRaycastInfo = boxRaycast.Raycast(cameraAngle);
         if (boxRaycastInfo.collider != null)
         {
+            if(boxRaycastInfo.collider.CompareTag("Box"))
+            {
+                ghostBoxInstance.transform.position = boxRaycastInfo.collider.transform.position;
+            }
+            else
+            {
+                ghostBoxInstance.transform.position = boxRaycastInfo.point + boxRaycastInfo.normal;
+            }
             Debug.Log("HIT");
             canFire = true;
         }
         else
         {
+            Destroy(ghostBoxInstance);
             Debug.Log("MISS");
             canFire = false;
         }
@@ -120,7 +137,7 @@ public class PlayerController : MonoBehaviour
                 boxesHeld++;
             }
             else if (boxesHeld >0) {
-                Instantiate(box, boxRaycastInfo.point, transform.rotation);
+                Instantiate(box, boxRaycastInfo.point + boxRaycastInfo.normal, transform.rotation);
                 boxesHeld--;
             }
         }
@@ -135,7 +152,11 @@ public class PlayerController : MonoBehaviour
         {
             Aim();
         }
-        CalculateCanJump();
+        else if (ghostBoxInstance != null)
+        {
+            Destroy(ghostBoxInstance);
+        }
+            CalculateCanJump();
         moveDirection = move.ReadValue<Vector2>();
     }
 
