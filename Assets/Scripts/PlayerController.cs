@@ -8,21 +8,33 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    Rigidbody rb;
-    public BoxUIScript BoxUIScript;
-    public GameObject box;
+    //ghost box variables
     public GameObject ghostBox;
     private GameObject ghostBoxInstance;
     public Material ghostBoxPlacableMaterial;
     public Material ghostBoxUnplacableMaterial;
+
+    //regular box variables
+    public BoxUIScript BoxUIScript;
+    public GameObject box;
     public AudioClip boxSpawnSFX;
     public AudioClip boxDestroySFX;
-    public JumpRaycastScript groundRaycast;
     public BoxSpawnRaycast boxRaycast;
     private RaycastHit boxRaycastInfo;
     private int boxesHeld = 3;
+
+    //player movement variables
+    Rigidbody rb;
+    public JumpRaycastScript groundRaycast;
     private float coyoteTime = 0.15f;
+    Vector2 moveDirection = Vector2.zero;
+    public float moveSpeed = 5;
+    public float jumpHeight = 5;
+
+    //camera variables
     public Transform cameraAngle;
+
+    //input system variables
     public PlayerInputActions PlayerControls;
     private InputAction move;
     private InputAction jump;
@@ -30,9 +42,6 @@ public class PlayerController : MonoBehaviour
     private InputAction aim;
     private bool canFire;
     private bool isAiming;
-    Vector2 moveDirection = Vector2.zero;
-    public float moveSpeed = 5;
-    public float jumpHeight = 5;
 
 
 

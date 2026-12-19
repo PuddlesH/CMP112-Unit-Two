@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class JumpRaycastScript : MonoBehaviour
 {
-    public float rayDistance = 0.75f; //length of the ray, needs to be somewhere between 0.6 and 1.1 otherwise jumping gets a bit wonky
+    public float rayDistance = 0.85f; //length of the ray, needs to be somewhere between 0.6 and 1.1 otherwise jumping gets a bit wonky
 
     public bool RaycastAll()
     {
