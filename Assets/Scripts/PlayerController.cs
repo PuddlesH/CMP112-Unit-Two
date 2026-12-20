@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     public AudioClip boxDestroySFX;
     public BoxSpawnRaycast boxRaycast;
     private RaycastHit boxRaycastInfo;
-    private int boxesHeld = 3;
+    private int boxesHeld = 0;
 
     //player movement variables
     Rigidbody rb;
