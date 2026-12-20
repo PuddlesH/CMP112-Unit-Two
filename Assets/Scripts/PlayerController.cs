@@ -140,13 +140,11 @@ public class PlayerController : MonoBehaviour
                     ghostBoxInstance.GetComponent<MeshRenderer>().material = ghostBoxPlacableMaterial;
                 }
             }
-            Debug.Log("HIT");
             canFire = true;
         }
         else
         {
             Destroy(ghostBoxInstance);
-            Debug.Log("MISS");
             canFire = false;
         }
     }
@@ -159,7 +157,7 @@ public class PlayerController : MonoBehaviour
             if (boxRaycastInfo.collider.CompareTag("Box"))
             {
                 AudioSource.PlayClipAtPoint(boxDestroySFX, transform.position);
-                Destroy(boxRaycastInfo.transform.gameObject);
+                boxRaycastInfo.transform.position = Vector3.zero;
                 boxesHeld++;
             }
             else if (boxesHeld >0) {
@@ -169,7 +167,7 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
-    
+
 
     void Update()
     {
