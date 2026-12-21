@@ -10,7 +10,7 @@ public class JumpRaycastScript : MonoBehaviour
         raycastInfo = Physics.RaycastAll(transform.position, -transform.up, rayDistance); //do the raycast and store the information
 
         if (raycastInfo.Length > 0)
-        { //check if the raycast hit anything (since it comes from the player it will always be at least one)
+        { //check if the raycast hit anything
             return true; //returns true if the ray hits something
         }
         else
